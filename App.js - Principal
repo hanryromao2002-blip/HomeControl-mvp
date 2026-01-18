@@ -1,0 +1,82 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+
+// Screens
+import HomeScreen from './src/screens/HomeScreen';
+import DevicesScreen from './src/screens/DevicesScreen';
+import ScenesScreen from './src/screens/ScenesScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
+
+const Tab = createBottomTabNavigator();
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <Tab.Navigator
+          screenOptions={({ route }) => ({
+            tabBarIcon: ({ color, size }) => {
+              let iconName;
+              switch (route.name) {
+                case 'Home':
+                  iconName = 'home';
+                  break;
+                case 'Devices':
+                  iconName = 'devices';
+                  break;
+                case 'Scenes':
+                  iconName = 'palette';
+                  break;
+                case 'Settings':
+                  iconName = 'cog';
+                  break;
+              }
+              return <Icon name={iconName} size={size} color={color} />;
+            },
+            tabBarActiveTintColor: '#4A6FFF',
+            tabBarInactiveTintColor: 'gray',
+            tabBarStyle: {
+              backgroundColor: '#fff',
+              borderTopWidth: 1,
+              borderTopColor: '#f0f0f0',
+              height: 60,
+              paddingBottom: 10,
+              paddingTop: 10,
+            },
+            headerStyle: {
+              backgroundColor: '#4A6FFF',
+            },
+            headerTintColor: '#fff',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+          })}
+        >
+          <Tab.Screen 
+            name="Home" 
+            component={HomeScreen} 
+            options={{ title: 'Minha Casa' }}
+          />
+          <Tab.Screen 
+            name="Devices" 
+            component={DevicesScreen} 
+            options={{ title: 'Dispositivos' }}
+          />
+          <Tab.Screen 
+            name="Scenes" 
+            component={ScenesScreen} 
+            options={{ title: 'Cenas' }}
+          />
+          <Tab.Screen 
+            name="Settings" 
+            component={SettingsScreen} 
+            options={{ title: 'Configurações' }}
+          />
+        </Tab.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
+  );
+}
